@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawon Sasak Benstol - Menu Eksklusif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        
+        /* Font & Warna Utama */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        body { font-family: 'Poppins', sans-serif; background-color: #ffffff; color: #4b3f35; scroll-behavior: smooth; }
+        
+        /* Aksen Cokelat Muda */
+        .text-earth { color: #a8896c; }
+        .bg-earth-light { background-color: #f4ece4; }
+        .bg-earth { background-color: #a8896c; }
+        .border-earth { border-color: #d2b48c; }
+
+        /* Style Menu */
+        .menu-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; border-bottom: 1px solid #f8f1ea; cursor: pointer; transition: 0.3s; }
+        .menu-item:hover { background-color: #fdfaf7; transform: translateX(5px); }
+        .menu-img { width: 70px; height: 70px; border-radius: 15px; object-fit: cover; border: 1px solid #f4ece4; }
+        
+        /* Kategori */
+        .category-header { background-color: #fcf8f4; padding: 12px 20px; font-weight: 600; color: #8a6d51; border-bottom: 2px solid #eaddcf; margin-top: 1.5rem; letter-spacing: 1px; }
+        
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(75, 63, 53, 0.5); align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .modal-content { background-color: #ffffff; padding: 2.5rem; border-radius: 30px; width: 88%; max-width: 400px; text-align: center; border: 1px solid #eaddcf; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body>
+
+    <header class="bg-white sticky top-0 z-50 border-b border-gray-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">Pawon Sasak</h1>
+                <p class="text-[10px] font-bold tracking-[0.2em] text-earth uppercase">Benstol - Praya</p>
+            </div>
+            <a href="https://wa.me/6281236951419" class="text-earth text-xl">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 text-center bg-white">
+        <h2 class="text-4xl font-bold text-gray-900 mb-3">Daftar Menu</h2>
+        <div class="w-12 h-1 bg-earth mx-auto mb-4"></div>
+        <p class="text-gray-500 text-xs italic leading-relaxed">Silakan pilih menu favorit Anda. <br> Klik pada menu untuk info detail & alamat.</p>
+    </section>
+
+    <div class="container mx-auto max-w-xl pb-24">
+        
+        <div class="category-header text-[11px] uppercase">Menu Utama & Lauk</div>
+        <div class="menu-list">
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Ayam Bakar Taliwang</h4><p class="text-[10px] text-gray-400 mt-1">Spesial Pedas / Manis</p></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Ayam Goreng Lengkuas</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Ikan Nila Bakar/Goreng</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1516684669134-de6f7c473a2a?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Bebek Goreng/Bakar</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Nugget Ayam Goreng</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Kentang Goreng</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1540420828642-fca2c5918401?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Gado-Gado</h4></div></div>
+        </div>
+
+        <div class="category-header text-[11px] uppercase">Sayuran Khas Sasak</div>
+        <div class="menu-list">
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1621460249241-11d61d15764d?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Plecing Kangkung</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Beberuk Terong</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Tumis Kangkung</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Sayur Bening</h4></div></div>
+        </div>
+
+        <div class="category-header text-[11px] uppercase">Menu Nasi</div>
+        <div class="menu-list">
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1512058560366-cd2427ff5a6b?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Nasi Putih</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Nasi Campur Spesial</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1512058560366-cd2427ff5a6b?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Nasi Goreng Sasak</h4></div></div>
+        </div>
+
+        <div class="category-header text-[11px] uppercase">Minuman</div>
+        <div class="menu-list">
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1623065422902-30a2ad449148?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Aneka Jus</h4><p class="text-[9px] text-gray-400">Alpukat, Mangga, Jeruk, Sirsak</p></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Es Teh / Teh Hangat</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Es Jeruk</h4></div></div>
+            <div class="menu-item" onclick="openModal()"><img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?w=200" class="menu-img"><div><h4 class="font-semibold text-gray-800 text-sm">Kopi Lombok</h4></div></div>
+        </div>
+    </div>
+
+    <div id="contactModal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="w-12 h-12 bg-earth-light text-earth rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-info text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-1">Informasi</h3>
+            <p class="text-[10px] text-earth font-bold tracking-widest uppercase mb-6">Pawon Sasak Benstol</p>
+            
+            <div class="text-left space-y-4 text-xs mb-8">
+                <div class="flex items-center gap-3">
+                    <i class="fab fa-whatsapp text-earth text-lg"></i>
+                    <div>
+                        <p class="text-gray-400">Pesan via WhatsApp</p>
+                        <a href="https://wa.me/6281236951419" class="text-gray-800 font-bold text-sm">0812-3695-1419</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-map-marker-alt text-earth text-lg"></i>
+                    <div>
+                        <p class="text-gray-400">Lokasi Kami</p>
+                        <p class="text-gray-800 font-bold text-sm">Benstol, Praya, Lombok Tengah.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col gap-3">
+                <a href="https://wa.me/6281236951419" class="bg-earth text-white py-3 rounded-full font-bold text-xs shadow-lg active:scale-95 transition">Hubungi Sekarang</a>
+                <button onclick="closeModal()" class="text-gray-400 text-[10px] font-bold uppercase tracking-wider">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() { document.getElementById('contactModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('contactModal').style.display = 'none'; }
+    </script>
+</body>
+</html>
